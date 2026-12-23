@@ -40,7 +40,7 @@ pipeline {
         }
 
         stage('update K8s manifest') {
-            when { brach 'main'}
+            when { branch 'main'}
             steps {
                 withCredentials([usernamePassword(
                     credentialsID: 'githubcreds'
