@@ -52,12 +52,12 @@ pipeline {
                     git config user.name "$GIT_USER"
                     git config user.email "$GIT_EMAIL"
                     git fetch origin
-                    git checkout main
-                    git reset --hard origin/main
+                    git checkout master
+                    git reset --hard origin/master
                     sed -i "s|image:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}" k8s/deployment.yml
                     git add k8s/deployment.yml
                     git diff --cached --quiet || git commit -m "Updating image to ${IMAGE_TAG}"
-                    git push https://${GIT_USERNAME}:${GIT_TOKEN}@github.com/chdpraveen/ProductionGradeCI_CD.git main
+                    git push https://${GIT_USERNAME}:${GIT_TOKEN}@github.com/chdpraveen/ProductionGradeCI_CD.git master
                     """
                 }
             }
