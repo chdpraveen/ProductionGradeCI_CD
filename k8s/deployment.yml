@@ -8,13 +8,13 @@ spec:
   selector:
     matchLabels:
        app: movie-app
-    template:
-      metadata:
-         labels:
-           app: movie-app
-      spec:
-        container:
-        - name: movie-app
-          image: chdpraveen/multibranch-flask-app:build-14
-          ports:
-          - containerPort: 5000
+  template:
+    metadata:
+        labels:
+          app: movie-app
+    spec:
+       container:
+       - name: movie-app
+        image: chdpraveen/multibranch-flask-app:build-14
+        ports:
+        - containerPort: 5000
