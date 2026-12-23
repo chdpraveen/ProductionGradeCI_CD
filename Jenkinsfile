@@ -24,7 +24,7 @@ pipeline {
                     env.IMAGE_TAG = "build-${BUILD_NUMBER}"
 
                     withCredentials([usernamePassword(
-                        credentialsID: 'Dockercreds',
+                        credentialsId: 'Dockercreds',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
 
@@ -43,7 +43,7 @@ pipeline {
             when { branch 'master'}
             steps {
                 withCredentials([usernamePassword(
-                    credentialsID: 'githubcreds',
+                    credentialsId: 'githubcreds',
                     usernameVariable: 'GIT_USERNAME',
                     passwordVariable: 'GIT_TOKEN'
 
