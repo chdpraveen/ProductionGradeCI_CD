@@ -13,7 +13,7 @@ pipeline {
     stages {
         stage('checkout') {
             steps {
-                cheeckout scm
+                checkout scm
             }
         }
 
