@@ -5,8 +5,8 @@ pipeline {
         disableConcurrentBuilds()
 
     }
-    environmeent {
-        IMAGE_NAME = "chdpraveen/multibranch-flsk-app"
+    environment {
+        IMAGE_NAME = "chdpraveen/multibranch-flask-app"
         GIT_USER = "chdpraveen"
         GIT_EMAIL = "durgapraveench10@gmail.com"
     }
@@ -21,7 +21,7 @@ pipeline {
             when { branch 'main'}
             steps {
                 script {
-                    env.IMAGE_TAG = "build-${BUILD_NEMBER}"
+                    env.IMAGE_TAG = "build-${BUILD_NUMBER}"
 
                     withCredentials([usernamePassword(
                         credentialsID: 'Dockercreds',
@@ -30,7 +30,7 @@ pipeline {
 
                     )]) {
                         sh """
-                        docker build -t ${IMAGE_NAME}:${IMAGE_TAG}
+                        docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
                         echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
                         docker push ${IMAGE_NAME}:${IMAGE_TAG}
                         """
@@ -40,7 +40,7 @@ pipeline {
         }
 
         stage('update K8s manifest') {
-            when { branch 'main'}
+            when { branch 'master'}
             steps {
                 withCredentials([usernamePassword(
                     credentialsID: 'githubcreds'
