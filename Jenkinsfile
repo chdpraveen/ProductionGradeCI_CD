@@ -43,8 +43,8 @@ pipeline {
             when { branch 'master'}
             steps {
                 withCredentials([usernamePassword(
-                    credentialsID: 'githubcreds'
-                    usernameVariable: 'GIT_USERNAME'
+                    credentialsID: 'githubcreds',
+                    usernameVariable: 'GIT_USERNAME',
                     passwordVariable: 'GIT_TOKEN'
 
                 )]) {
