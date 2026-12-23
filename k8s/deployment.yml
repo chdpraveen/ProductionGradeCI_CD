@@ -13,7 +13,7 @@ spec:
         labels:
           app: movie-app
     spec:
-       container:
+       containers:
        - name: movie-app
          image: chdpraveen/multibranch-flask-app:build-15
          ports:
