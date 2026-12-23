@@ -54,7 +54,7 @@ pipeline {
                     git fetch origin
                     git checkout master
                     git reset --hard origin/master
-                    sed -i "s|image:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}" k8s/deployment.yml
+                    sed -i "s|image:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}|" k8s/deployment.yml
                     git add k8s/deployment.yml
                     git diff --cached --quiet || git commit -m "Updated image to ${IMAGE_TAG}"
                     git push https://${GIT_USERNAME}:${GIT_TOKEN}@github.com/chdpraveen/ProductionGradeCI_CD.git master
