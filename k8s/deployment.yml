@@ -15,6 +15,6 @@ spec:
     spec:
        containers:
        - name: movie-app
-         image: chdpraveen/multibranch-flask-app:build-16
+         image: chdpraveen/multibranch-flask-app:build-17
          ports:
          - containerPort: 5000
