@@ -1,0 +1,66 @@
+pipeline {
+    agent any
+    
+    options {
+        disableConcurrentBuilds()
+
+    }
+    environmeent {
+        IMAGE_NAME = "chdpraveen/multibranch-flsk-app"
+        GIT_USER = "chdpraveen"
+        GIT_EMAIL = "durgapraveench10@gmail.com"
+    }
+    stages {
+        stage('checkout') {
+            steps {
+                cheeckout scm
+            }
+        }
+
+        stage('Build and Push Image') {
+            when { branch 'main'}
+            steps {
+                script {
+                    env.IMAGE_TAG = "build-${BUILD_NEMBER}"
+
+                    withCredentials([usernamePassword(
+                        credentialsID: 'Dockercreds',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+
+                    )]) {
+                        sh """
+                        docker build -t ${IMAGE_NAME}:${IMAGE_TAG}
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker push ${IMAGE_NAME}:${IMAGE_TAG}
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('update K8s manifest') {
+            when { brach 'main'}
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsID: 'githubcreds'
+                    usernameVariable: 'GIT_USERNAME'
+                    passwordVariable: 'GIT_TOKEN'
+
+                )]) {
+                    sh """
+                    git config user.name "$GIT_USER"
+                    git config user.email "$GIT_EMAIL"
+                    git fetch origin
+                    git checkout main
+                    git reset --hard origin/main
+                    sed -i "s|image:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}" k8s/deployment.yml
+                    git add k8s/deployment.yml
+                    git diff --cached --quiet || git commit -m "Updating image to ${IMAGE_TAG}"
+                    git push https://${GIT_USERNAME}:${GIT_TOKEN}@github.com/chdpraveen/ProductionGradeCI_CD.git main
+                    """
+                }
+            }
+        }
+    }
+}
